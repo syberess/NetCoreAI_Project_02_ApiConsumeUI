@@ -1,0 +1,18 @@
+﻿@model NetCoreAI_Project_02_ApiConsumeUI.Dtos.CreateCustomerDto
+
+@{
+    Layout = "_Layout";
+}
+
+<form method="post">
+<div class="container">
+    <br /> <br/>
+    <label>Müşteri Adı</label>
+    <input type="text" asp-for="Name" class="form-control" />
+    <br />
+    <label>Müşteri Meili</label>
+    <input type="text" asp-for="Email" class="form-control" />
+    <br/>
+    <button class="btn btn-primary">Müşteriyi Oluştur</button>
+    </div>
+</form>

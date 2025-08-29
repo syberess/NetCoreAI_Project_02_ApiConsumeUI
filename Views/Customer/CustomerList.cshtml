@@ -1,0 +1,39 @@
+﻿@model List<NetCoreAI_Project_02_ApiConsumeUI.Dtos.ResultCustomerDto>
+@{
+    var list = Model ?? new(); var i = 1;
+}
+
+<div class="container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Müşteri Adı Soyadı</th>
+                <th>Mail</th>
+                <th>Sil</th>
+                <th>Güncelle</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (list.Any())
+            {
+                foreach (var item in list)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Name</td>
+                        <td>@item.Email</td>
+                        <td><a href="/Customer/DeleteCustomer/@item.Id" class="btn btn-danger">Sil</a></td>
+                        <td><a href="/Customer/UpdateCustomer/@item.Id" class="btn btn-success">Güncelle</a></td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="5">Kayıt bulunamadı.</td></tr>
+            }
+        </tbody>
+    </table>
+
+    <a href="/Customer/CreateCustomer" class="btn btn-primary">Yeni Müşteri Girişi</a>
+</div>
